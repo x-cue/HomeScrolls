@@ -1,9 +1,9 @@
 {
     "Group": "xcue",
-    "Name": "TestMod",
-    "Main": "me.xcue.mod.TestMod",
+    "Name": "HomeScrolls",
+    "Main": "me.xcue.mod.HomeScrolls",
     "Version": "0.0.0",
-    "Description": "Hytale mod in Kotlin!",
+    "Description": "Right click a scroll to open a GUI. Clicking on a home will initiate a timer to teleport to that home",
     "Authors": [
         {
             "Name": "xcue"
