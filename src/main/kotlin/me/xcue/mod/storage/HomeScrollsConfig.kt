@@ -22,6 +22,11 @@ class HomeScrollsConfig {
             .addValidator(Validators.nonNull())
             .add()
             .append(
+                KeyedCodec("AssetId", Codec.STRING), { config, value -> config.assetId = value },
+                { config -> config.assetId })
+            .addValidator(Validators.nonNull())
+            .add()
+            .append(
                 KeyedCodec("TeleportTimer", EnumMapCodec(Rank::class.java, Codec.INTEGER, true), true),
                 { config, value -> config.teleportTimers = value },
                 { config -> config.teleportTimers })
@@ -35,4 +40,5 @@ class HomeScrollsConfig {
 
     var teleportMessage = "You are being teleports in {time}"
     var teleportSound = "SomeSound"
+    var assetId = "Teleport_Scroll"
 }

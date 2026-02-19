@@ -12,7 +12,7 @@
     "Website": "example.com",
     "ServerVersion": "*",
     "Dependencies": {
-      "xcue:Hylib": "^26.0.0"
+        "xcue:Hylib": "^26.0.0"
     },
     "OptionalDependencies": {
         

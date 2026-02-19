@@ -3,6 +3,9 @@ package me.xcue.mod
 import com.hypixel.hytale.logger.HytaleLogger
 import com.hypixel.hytale.server.core.plugin.JavaPlugin
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit
+import me.xcue.hylib.api.events.PlayerRightClickEvent
+import me.xcue.mod.commands.HomeScrollCommand
+import me.xcue.mod.services.HomeScrollService
 import me.xcue.mod.storage.HomeScrollsConfig
 
 /* This is the main class: the entry point for your plugin.
@@ -11,7 +14,7 @@ import me.xcue.mod.storage.HomeScrollsConfig
 
 class HomeScrolls(init: JavaPluginInit) : JavaPlugin(init) {
     companion object {
-        private val LOGGER: HytaleLogger = HytaleLogger.forEnclosingClass()
+        val LOGGER: HytaleLogger = HytaleLogger.forEnclosingClass()
     }
 
     val config = this.withConfig("HomeScrollsConfig", HomeScrollsConfig.CODEC)
@@ -23,6 +26,9 @@ class HomeScrolls(init: JavaPluginInit) : JavaPlugin(init) {
     override fun setup() {
         LOGGER.atInfo().log("Setting up plugin ${this.name}")
         config.save()
+
+        commandRegistry.registerCommand(HomeScrollCommand(this))
+        eventRegistry.register(PlayerRightClickEvent::class.java, HomeScrollService()::onUse)
     }
 }
 
